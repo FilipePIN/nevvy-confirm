@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nevvy — E-mail confirmado</title>
+  <style>
+    body {
+      background: #F5EDD8;
+      color: #2C3E50;
+      font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+    }
+    .card {
+      background: #FBF7EE;
+      border: 1px solid #DDD0B3;
+      border-radius: 14px;
+      padding: 32px 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+    .icon { font-size: 48px; line-height: 1; margin-bottom: 8px; }
+    h1 { font-size: 22px; margin: 12px 0 8px; color: #2C3E50; }
+    p { color: #8C7B5E; line-height: 1.5; margin: 8px 0; font-size: 15px; }
+    .err h1 { color: #C0392B; }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="icon">⏳</div>
+    <h1>Confirmando…</h1>
+    <p>Aguarde um instante.</p>
+  </div>
+  <script>
+    const SUPABASE_URL = 'https://iybcodwgyjpameqdtaed.supabase.co';
+    const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5YmNvZHdneWpwYW1lcWR0YWVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2Nzg0MDMsImV4cCI6MjA5NDI1NDQwM30.JaZ2OwqPg1LM6vJvoRlPB1UlMITN0DtS9rTqAUI2O34';
+
+    function render(html, errClass) {
+      const card = document.getElementById('card');
+      card.className = 'card' + (errClass ? ' err' : '');
+      card.innerHTML = html;
+    }
+
+    async function confirmar() {
+      const params = new URLSearchParams(window.location.hash.slice(1));
+      const accessToken = params.get('access_token');
+      const errorDescription = params.get('error_description');
+
+      if (errorDescription) {
+        render(`<div class="icon">⚠️</div><h1>Link expirado</h1><p>${errorDescription.replace(/\+/g, ' ')}</p><p>Volte ao app e peça um novo e-mail de confirmação.</p>`, true);
+        return;
+      }
+
+      if (!accessToken) {
+        render('<div class="icon">⚠️</div><h1>Link inválido</h1><p>Abra o app Nevvy e peça um novo e-mail de confirmação.</p>', true);
+        return;
+      }
+
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/rest/v1/rpc/marcar_email_verificado`, {
+          method: 'POST',
+          headers: {
+            'apikey': ANON_KEY,
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: '{}',
+        });
+        if (!resp.ok) {
+          const text = await resp.text();
+          throw new Error(text || `HTTP ${resp.status}`);
+        }
+        render('<div class="icon">✅</div><h1>E-mail confirmado!</h1><p>Tudo pronto. Volte ao app Nevvy.</p>');
+      } catch (e) {
+        render(`<div class="icon">⚠️</div><h1>Erro ao confirmar</h1><p>Tente novamente ou peça um novo link no app.</p>`, true);
+        console.error(e);
+      }
+    }
+
+    confirmar();
+  </script>
+</body>
+</html>
