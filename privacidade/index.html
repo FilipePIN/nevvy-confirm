@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nevvy — Política de Privacidade</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #F5EDD8;
+    color: #2C3E50;
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 24px 16px 64px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .card {
+    background: #FBF7EE;
+    border: 1px solid #DDD0B3;
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  }
+  h1 { font-size: 24px; margin: 0 0 4px; color: #2C3E50; }
+  .updated { color: #8C7B5E; font-size: 13px; margin: 0 0 24px; }
+  .intro { color: #2C3E50; margin-bottom: 24px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; color: #2C3E50; border-top: 1px solid #DDD0B3; padding-top: 20px; }
+  h1 + p + h2, .intro + h2 { border-top: none; padding-top: 0; }
+  h3 { font-size: 15px; margin: 16px 0 6px; color: #2C3E50; }
+  p, li { color: #4A4032; font-size: 15px; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 4px; }
+  strong { color: #2C3E50; }
+  a { color: #27AE60; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border: 1px solid #DDD0B3; vertical-align: top; }
+  th { background: #F0E7D0; color: #2C3E50; }
+  td { color: #4A4032; }
+  .contact {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #DDD0B3;
+    font-size: 13px;
+    color: #8C7B5E;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Política de Privacidade do Nevvy</h1>
+    <p class="updated">Última atualização: 12 de agosto de 2026</p>
+
+    <p class="intro">
+      Esta Política de Privacidade descreve como a <strong>PINLabs</strong> ("nós", "nosso") coleta, usa,
+      compartilha e protege os dados dos usuários do aplicativo <strong>Nevvy</strong> ("app", "aplicativo").
+    </p>
+    <p class="intro">
+      Ao criar uma conta ou usar o Nevvy, você concorda com as práticas descritas aqui. Se tiver dúvidas,
+      fale conosco pelo e-mail informado na seção "Contato".
+    </p>
+
+    <h2>1. Quais dados coletamos</h2>
+
+    <h3>1.1 Dados de conta</h3>
+    <p>Para usar o Nevvy é necessário criar uma conta. Coletamos:</p>
+    <ul>
+      <li><strong>E-mail e senha</strong> (criptografada), se você se cadastrar diretamente no app; ou</li>
+      <li><strong>Nome, e-mail e foto de perfil</strong>, se você entrar com sua conta Google (login OAuth).</li>
+    </ul>
+
+    <h3>1.2 Dados de uso do app</h3>
+    <p>Para o Nevvy funcionar (planejar refeições, gerenciar despensa e listas de compras), armazenamos, vinculados à sua conta:</p>
+    <ul>
+      <li>Itens da sua despensa (nome, quantidade, unidade, data de validade)</li>
+      <li>Plano de refeições, receitas geradas ou cadastradas manualmente, e seu "livro de receitas" pessoal</li>
+      <li>Listas de compras</li>
+      <li>Preferências alimentares (dieta, restrições, número de pessoas, refeições e tempo de preparo preferidos)</li>
+      <li>Histórico de refeições cozinhadas (usado para os Insights do app)</li>
+    </ul>
+
+    <h3>1.3 Câmera e fotos</h3>
+    <p>O app pede permissão de câmera para:</p>
+    <ul>
+      <li>Escanear código de barras de produtos (processado no próprio aparelho — a imagem não é enviada a nenhum servidor)</li>
+      <li>Fotografar a data de validade de um produto: a foto é enviada, em uma única requisição, ao nosso servidor e repassada à API do Google Gemini apenas para extrair a data. A imagem não fica armazenada nos nossos servidores nem no Google após o processamento.</li>
+    </ul>
+
+    <h3>1.4 Microfone e áudio</h3>
+    <p>O app pede permissão de microfone para você adicionar itens à despensa falando em voz alta. O áudio gravado é enviado, em uma única requisição, ao nosso servidor e repassado à API do Google Gemini apenas para extrair os itens mencionados (nome, quantidade, unidade e categoria). O áudio não fica armazenado nos nossos servidores nem no Google após o processamento.</p>
+
+    <h3>1.5 Dados enviados para geração de IA</h3>
+    <p>Para gerar planos de refeição, receitas, listas de compras e insights personalizados, enviamos ao Google (API Gemini), via nossos servidores, os dados necessários para essa geração: os itens da sua despensa e suas preferências alimentares. Esses dados são usados só para processar a sua solicitação e não são usados pelo Google para treinar modelos.</p>
+
+    <h3>1.6 Notificações</h3>
+    <p>As notificações de validade de produtos são <strong>agendadas localmente no seu aparelho</strong> — nenhum dado é enviado a um servidor para essa funcionalidade.</p>
+
+    <h3>1.7 Assinatura e pagamento</h3>
+    <p>Se você assinar o Nevvy Pro, o pagamento é processado inteiramente pela loja do seu aparelho (<strong>Google Play Billing</strong> ou <strong>App Store</strong>) — nós não temos acesso a dados do seu cartão ou meio de pagamento. Usamos a plataforma <strong>RevenueCat</strong> para gerenciar o status da sua assinatura, e recebemos dela apenas o identificador da sua conta e o status/validade da assinatura (ativa, cancelada, expirada), que ficam registrados nos nossos servidores para liberar os recursos Pro.</p>
+
+    <h3>1.8 Suporte e relatos de bug</h3>
+    <p>Se você reportar um problema pelo app, enviamos sua conta, a descrição que você escreveu, a versão do app e a plataforma do seu aparelho (ex. Android 14), para nos ajudar a corrigir o problema.</p>
+
+    <h3>1.9 Analytics (uso do app)</h3>
+    <p>Usamos o PostHog para entender como o app é usado (ex. quais telas são mais acessadas, erros técnicos) de forma agregada, associada a um identificador de usuário. Você pode desativar o compartilhamento desses dados a qualquer momento em <strong>Configurações → Preferências</strong> (opção de analytics/uso). Não usamos esses dados para publicidade.</p>
+
+    <h2>2. Como usamos os dados</h2>
+    <p>Usamos os dados descritos acima para:</p>
+    <ul>
+      <li>Fornecer as funcionalidades do app (planejamento de refeições, despensa, compras, receitas, insights)</li>
+      <li>Gerar conteúdo personalizado via inteligência artificial</li>
+      <li>Processar e gerenciar sua assinatura</li>
+      <li>Dar suporte técnico e corrigir problemas</li>
+      <li>Enviar notificações locais de validade (quando ativadas)</li>
+      <li>Melhorar o app a partir de métricas de uso agregadas</li>
+    </ul>
+    <p>Não vendemos seus dados a terceiros e não os usamos para publicidade direcionada.</p>
+
+    <h2>3. Com quem compartilhamos dados</h2>
+    <p>Compartilhamos dados apenas com prestadores de serviço que nos ajudam a operar o app (subprocessadores), cada um recebendo só o necessário para sua função:</p>
+    <table>
+      <tr><th>Serviço</th><th>Finalidade</th><th>Dados envolvidos</th></tr>
+      <tr><td>Supabase</td><td>Banco de dados, autenticação e backend</td><td>Todos os dados de conta e de uso</td></tr>
+      <tr><td>Google (API Gemini)</td><td>Geração de planos/receitas por IA, leitura de data de validade em fotos</td><td>Despensa, preferências, foto pontual de validade</td></tr>
+      <tr><td>Google Play Billing / App Store</td><td>Processamento de pagamento da assinatura</td><td>Dados de pagamento (não acessados por nós)</td></tr>
+      <tr><td>RevenueCat</td><td>Gerenciamento do status de assinatura</td><td>Identificador de conta, status da assinatura</td></tr>
+      <tr><td>PostHog</td><td>Analytics de uso do produto</td><td>Eventos de uso, identificador pseudonimizado</td></tr>
+    </table>
+
+    <h2>4. Transferência internacional de dados</h2>
+    <p>Os prestadores acima podem processar dados em servidores fora do Brasil. Nesses casos, exigimos que a transferência siga padrões adequados de proteção de dados, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
+
+    <h2>5. Retenção e exclusão de dados</h2>
+    <p>Mantemos seus dados enquanto sua conta estiver ativa.</p>
+    <h3>Como excluir sua conta e seus dados</h3>
+    <ul>
+      <li>Abra o Nevvy → <strong>Configurações</strong> → role até o final → <strong>Excluir minha conta</strong>.</li>
+      <li>Confirme a exclusão — a ação é imediata e irreversível.</li>
+      <li>Isso remove permanentemente da nossa base: despensa, plano de refeições, listas de compras, receitas pessoais, preferências, configurações, histórico de consumo e suas credenciais de login.
+        <ul><li>Exceção: registros de eventos de assinatura (histórico de cobrança) ficam <strong>anonimizados</strong> (sem vínculo com sua conta), mantidos apenas para fins de auditoria financeira.</li></ul>
+      </li>
+    </ul>
+    <p><strong>Sem acesso ao app?</strong> Envie um e-mail para <strong>pinlabs.dev@gmail.com</strong>, a partir do endereço cadastrado na sua conta, solicitando a exclusão. Processamos o pedido em até 15 dias úteis.</p>
+
+    <h2>6. Segurança</h2>
+    <p>Usamos conexões criptografadas (HTTPS) em todas as comunicações entre o app e nossos servidores, e controle de acesso por linha (Row Level Security) no banco de dados, garantindo que cada usuário só acesse seus próprios dados.</p>
+
+    <h2>7. Seus direitos (LGPD)</h2>
+    <p>Como titular dos dados, você tem direito a:</p>
+    <ul>
+      <li>Confirmar a existência de tratamento e acessar seus dados</li>
+      <li>Corrigir dados incompletos ou desatualizados</li>
+      <li>Solicitar a exclusão dos seus dados</li>
+      <li>Solicitar a portabilidade dos seus dados</li>
+      <li>Revogar consentimento (ex. desativar analytics)</li>
+    </ul>
+    <p>Para exercer qualquer um desses direitos, use as opções dentro do app (incluindo <strong>Configurações → Exportar meus dados</strong>) ou entre em contato pelo e-mail abaixo.</p>
+
+    <h2>8. Crianças</h2>
+    <p>O Nevvy não é direcionado a menores de 18 anos e não coletamos intencionalmente dados de crianças. Se tomarmos conhecimento de que uma criança nos forneceu dados, eles serão excluídos.</p>
+
+    <h2>9. Alterações nesta política</h2>
+    <p>Podemos atualizar esta política periodicamente. Mudanças relevantes serão comunicadas dentro do app. A data no topo desta página indica a versão mais recente.</p>
+
+    <h2>10. Contato</h2>
+    <p>Dúvidas, solicitações sobre seus dados ou exclusão de conta: <strong>pinlabs.dev@gmail.com</strong></p>
+
+    <div class="contact">Nevvy · PINLabs · <a href="../termos/">Termos de Uso</a></div>
+  </div>
+</div>
+</body>
+</html>
